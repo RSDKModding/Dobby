@@ -32,6 +32,10 @@ option(DOBBY_BUILD_EXAMPLE "Build example" OFF)
 
 option(DOBBY_BUILD_TEST "Build test" OFF)
 
+option(DOBBY_BUILD_STATIC "Build static lib" ON)
+
+option(DOBBY_BUILD_SHARED "Build shared lib" OFF)
+
 # --- private
 option(DOBBY_BUILD_KERNEL_MODE "Build xnu kernel mode" OFF)
 
@@ -73,6 +77,8 @@ message(STATUS "[Dobby] Plugin.ImportTableReplace: ${Plugin.ImportTableReplace}"
 message(STATUS "[Dobby] Plugin.Android.BionicLinkerUtil: ${Plugin.Android.BionicLinkerUtil}")
 message(STATUS "[Dobby] DOBBY_BUILD_EXAMPLE: ${DOBBY_BUILD_EXAMPLE}")
 message(STATUS "[Dobby] DOBBY_BUILD_TEST: ${DOBBY_BUILD_TEST}")
+message(STATUS "[Dobby] DOBBY_BUILD_STATIC: ${DOBBY_BUILD_STATIC}")
+message(STATUS "[Dobby] DOBBY_BUILD_SHARED: ${DOBBY_BUILD_SHARED}")
 message(STATUS "[Dobby] DOBBY_BUILD_KERNEL_MODE: ${DOBBY_BUILD_KERNEL_MODE}")
 message(STATUS "[Dobby] Private.Obfuscation: ${Private.Obfuscation}")
 
@@ -299,47 +305,50 @@ set(SOURCE_FILE_LIST
 get_absolute_path_list(SOURCE_FILE_LIST SOURCE_FILE_LIST_)
 set(SOURCE_FILE_LIST ${SOURCE_FILE_LIST_})
 
-add_library(dobby SHARED
-  ${SOURCE_FILE_LIST}
-  )
+if (DOBBY_BUILD_SHARED)
+  add_library(dobby SHARED
+    ${SOURCE_FILE_LIST}
+    )
 
-target_include_directories(dobby PUBLIC
-  include
-  )
+  target_include_directories(dobby PUBLIC
+    include
+    )
 
-# ---
+  set_target_properties(dobby
+    PROPERTIES
+    LINK_FLAGS "${linker_flags}"
+    COMPILE_FLAGS "${compiler_flags}"
+    )
 
-add_library(dobby_static STATIC
-  ${SOURCE_FILE_LIST}
-  )
-
-target_include_directories(dobby_static PUBLIC
-  include
-  )
-
-set_target_properties(dobby_static
-  PROPERTIES OUTPUT_NAME "dobby"
-  )
+  target_compile_definitions(dobby PRIVATE
+    "COMPILE_DEFINITIONS ${compile_definitions}"
+    )
+endif ()
 
 # ---
 
-set_target_properties(dobby
-  PROPERTIES
-  LINK_FLAGS "${linker_flags}"
-  COMPILE_FLAGS "${compiler_flags}"
-  )
+if (DOBBY_BUILD_STATIC)
+  add_library(dobby_static STATIC
+    ${SOURCE_FILE_LIST}
+    )
 
-set_target_properties(dobby_static
-  PROPERTIES
-  COMPILE_FLAGS "${compiler_flags}"
-  )
+  target_include_directories(dobby_static PUBLIC
+    include
+    )
 
-target_compile_definitions(dobby PRIVATE
-  "COMPILE_DEFINITIONS ${compile_definitions}"
-  )
-target_compile_definitions(dobby_static PRIVATE
-  "COMPILE_DEFINITIONS ${compile_definitions}"
-  )
+  set_target_properties(dobby_static
+    PROPERTIES OUTPUT_NAME "dobby"
+    )
+
+  set_target_properties(dobby_static
+    PROPERTIES
+    COMPILE_FLAGS "${compiler_flags}"
+    )
+
+  target_compile_definitions(dobby_static PRIVATE
+    "COMPILE_DEFINITIONS ${compile_definitions}"
+    )
+endif ()
 
 # ---
 
