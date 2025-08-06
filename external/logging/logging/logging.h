@@ -198,5 +198,9 @@ void logger_log_impl(void *logger, LogLevel level, const char *fmt, ...);
     LOG(LOG_LEVEL_FATAL, "[!] [%s:%d:%s]" fmt, __FILE__, __LINE__, __func__, ##__VA_ARGS__);                           \
   } while (0)
 
-#define UNIMPLEMENTED() FATAL_LOG("%s\n", "unimplemented code!!!")
-#define UNREACHABLE() FATAL_LOG("%s\n", "unreachable code!!!")
+#define UNIMPLEMENTED()                                                                                                \
+  FATAL_LOG("%s\n", "unimplemented code!!!");                                                                          \
+  exit(-1)
+#define UNREACHABLE()                                                                                                  \
+  FATAL_LOG("%s\n", "unreachable code!!!");                                                                            \
+  exit(-1)
