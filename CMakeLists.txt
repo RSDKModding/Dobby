@@ -22,7 +22,7 @@ option(NearBranch "Enable near branch trampoline" ON)
 
 option(FullFloatingPointRegisterPack "Save and pack all floating-point registers" OFF)
 
-option(Plugin.SymbolResolver "Enable symbol resolver" ON)
+option(Plugin.SymbolResolver "Enable symbol resolver" OFF)
 
 option(Plugin.ImportTableReplace "Enable import table replace " OFF)
 
@@ -37,9 +37,9 @@ option(DOBBY_BUILD_KERNEL_MODE "Build xnu kernel mode" OFF)
 
 option(Private.Obfuscation "Enable llvm obfuscation" OFF)
 
-if ((NOT DEFINED CMAKE_BUILD_TYPE) OR (CMAKE_BUILD_TYPE STREQUAL "Debug"))
-  set(DOBBY_DEBUG ON)
-endif ()
+# if ((NOT DEFINED CMAKE_BUILD_TYPE) OR (CMAKE_BUILD_TYPE STREQUAL "Debug"))
+#   set(DOBBY_DEBUG ON)
+# endif ()
 
 
 set(compile_definitions "")
@@ -361,10 +361,6 @@ if (SYSTEM.Android)
       ANDROID_ARM_MODE arm
       )
   endif ()
-endif ()
-
-if (SYSTEM.Linux)
-  target_link_libraries(dobby dl)
 endif ()
 
 # ---
