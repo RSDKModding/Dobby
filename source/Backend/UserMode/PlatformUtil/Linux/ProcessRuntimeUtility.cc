@@ -11,7 +11,7 @@
 #include <vector>
 #include <algorithm>
 
-#define LINE_MAX 2048
+#define LINE_BUFFER_MAX 2048
 
 // ================================================================
 // GetProcessMemoryLayout
@@ -29,11 +29,11 @@ const tinystl::vector<MemRegion> &ProcessRuntimeUtility::GetProcessMemoryLayout(
     return regions;
 
   while (!feof(fp)) {
-    char line_buffer[LINE_MAX + 1];
-    fgets(line_buffer, LINE_MAX, fp);
+    char line_buffer[LINE_BUFFER_MAX + 1];
+    fgets(line_buffer, LINE_BUFFER_MAX, fp);
 
     // ignore the rest of characters
-    if (strlen(line_buffer) == LINE_MAX && line_buffer[LINE_MAX] != '\n') {
+    if (strlen(line_buffer) == LINE_BUFFER_MAX && line_buffer[LINE_BUFFER_MAX] != '\n') {
       // Entry not describing executable data. Skip to end of line to set up
       // reading the next entry.
       int c;
@@ -108,11 +108,11 @@ static tinystl::vector<RuntimeModule> &get_process_map_with_proc_maps() {
     return *modules;
 
   while (!feof(fp)) {
-    char line_buffer[LINE_MAX + 1];
-    fgets(line_buffer, LINE_MAX, fp);
+    char line_buffer[LINE_BUFFER_MAX + 1];
+    fgets(line_buffer, LINE_BUFFER_MAX, fp);
 
     // ignore the rest of characters
-    if (strlen(line_buffer) == LINE_MAX && line_buffer[LINE_MAX] != '\n') {
+    if (strlen(line_buffer) == LINE_BUFFER_MAX && line_buffer[LINE_BUFFER_MAX] != '\n') {
       // Entry not describing executable data. Skip to end of line to set up
       // reading the next entry.
       int c;

@@ -4,8 +4,6 @@
 
 #include <windows.h>
 
-#define LINE_MAX 2048
-
 // ================================================================
 // GetProcessMemoryLayout
 
