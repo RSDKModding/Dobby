@@ -250,11 +250,11 @@ endif ()
 # ---
 
 # add logging library
-add_subdirectory(external/logging)
-get_target_property(logging.SOURCE_FILE_LIST logging SOURCES)
+# add_subdirectory(external/logging)
+# get_target_property(logging.SOURCE_FILE_LIST logging SOURCES)
 
 # add osbase library
-add_subdirectory(external/osbase)
+# add_subdirectory(external/osbase)
 
 # ---
 
