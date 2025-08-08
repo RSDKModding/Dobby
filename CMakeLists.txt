@@ -359,12 +359,12 @@ endif ()
 # ---
 
 if (SYSTEM.Android)
-  target_link_libraries(dobby log)
+  # target_link_libraries(dobby log)
   if (PROCESSOR.ARM)
-    set_target_properties(dobby
-      PROPERTIES
-      ANDROID_ARM_MODE arm
-      )
+    # set_target_properties(dobby
+    #   PROPERTIES
+    #   ANDROID_ARM_MODE arm
+    #   )
     set_target_properties(dobby_static
       PROPERTIES
       ANDROID_ARM_MODE arm
