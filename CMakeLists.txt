@@ -45,6 +45,11 @@ option(Private.Obfuscation "Enable llvm obfuscation" OFF)
 #   set(DOBBY_DEBUG ON)
 # endif ()
 
+# Darwin requires the SymbolResolver for hooking
+if (System.Darwin)
+  set(Plugin.SymbolResolver ON)
+endif ()
+
 
 set(compile_definitions "")
 
